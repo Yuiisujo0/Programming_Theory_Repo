@@ -5,6 +5,6 @@ public class StartButton : MonoBehaviour
 {
     public void LoadGameScene()
     {
-        SceneManager.LoadScene("My Game", LoadSceneMode.Single);
+        SceneManager.LoadScene("My Game");
     }
 }

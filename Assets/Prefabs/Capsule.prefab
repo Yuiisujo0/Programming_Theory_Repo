@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 8952796766618901572}
   - component: {fileID: 4633607874207179691}
   - component: {fileID: 4858535938405003108}
-  - component: {fileID: 7995487002917278815}
   - component: {fileID: 6457773751715367610}
   m_Layer: 0
   m_Name: Capsule
@@ -109,20 +108,6 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &7995487002917278815
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8876020318413543803}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 822a97c6163ec3742b83de494e11a0ee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  lifeTime: 5
-  bonusScore: 50
 --- !u!114 &6457773751715367610
 MonoBehaviour:
   m_ObjectHideFlags: 0

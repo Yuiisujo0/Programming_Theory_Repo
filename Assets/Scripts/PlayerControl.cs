@@ -10,6 +10,8 @@ public class PlayerController : MonoBehaviour
     // Reference to the plane (assign in Inspector)
     public Transform playArea;
 
+    public static bool canMove = false; 
+
     private float minX, maxX, minZ, maxZ;
 
     void Start()
@@ -33,20 +35,24 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        // Movement input
+        // ✅ Only allow movement if the flag is true
+        if (!canMove) 
+        {
+            rb.velocity = Vector3.zero;
+            return;
+        }
+
         float moveX = Input.GetAxis("Horizontal");
         float moveZ = Input.GetAxis("Vertical");
 
         Vector3 move = new Vector3(moveX, 0, moveZ) * moveSpeed;
         rb.velocity = move;
 
-        // Clamp inside play area
         Vector3 clampedPos = transform.position;
         clampedPos.x = Mathf.Clamp(clampedPos.x, minX, maxX);
         clampedPos.z = Mathf.Clamp(clampedPos.z, minZ, maxZ);
         transform.position = clampedPos;
 
-        // Switch polarity
         if (Input.GetKeyDown(KeyCode.Space))
         {
             polarity *= -1;
