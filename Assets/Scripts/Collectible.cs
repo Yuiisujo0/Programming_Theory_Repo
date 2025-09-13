@@ -1,5 +1,5 @@
 using UnityEngine;
-//heheheheh
+// commit test 1 – added comment for INHERITANCE
 
 //INHERITANCE
 // Base class (abstract)
