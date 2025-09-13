@@ -4,17 +4,30 @@ using UnityEngine;
 
 public class SpawnManager : MonoBehaviour
 {
-    public GameObject[] objectsToSpawn; // assign in Inspector
+    public GameObject[] objectsToSpawn;
     public float spawnInterval = 2f;
     public float spawnRadius = 10f;
 
-    private bool spawning = false; // <-- only spawn when this is true
+    private bool spawning = false;
 
-    // Remove automatic spawning from Start()
-    void Start() { }
+    void Awake()
+    {
+        Debug.Log($"[SpawnManager] Awake on object '{gameObject.name}' in scene '{gameObject.scene.name}'", this);
+    }
+
+    void OnEnable()
+    {
+        Debug.Log($"[SpawnManager] OnEnable on '{gameObject.name}'", this);
+    }
+
+    void Start()
+    {
+        Debug.Log($"[SpawnManager] Start on '{gameObject.name}'", this);
+    }
 
     void SpawnObject()
     {
+        Debug.Log($"[SpawnManager] >>> SpawnObject called on '{gameObject.name}'", this);
         int randIndex = Random.Range(0, objectsToSpawn.Length);
         Vector3 spawnPos = new Vector3(
             Random.Range(-spawnRadius, spawnRadius),
@@ -24,12 +37,13 @@ public class SpawnManager : MonoBehaviour
         Instantiate(objectsToSpawn[randIndex], spawnPos, Quaternion.identity);
     }
 
-    // --- NEW: call this from your StartButton or GameManager ---
     public void BeginSpawning()
     {
+        Debug.Log($"[SpawnManager] BeginSpawning requested on '{gameObject.name}'", this);
         if (!spawning)
         {
             spawning = true;
+            Debug.Log($"[SpawnManager] >>> InvokeRepeating about to start", this);
             InvokeRepeating(nameof(SpawnObject), 1f, spawnInterval);
         }
     }
