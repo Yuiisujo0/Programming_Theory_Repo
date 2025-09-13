@@ -5,7 +5,7 @@ public class MetalObject : Collectible // INHERITANCE
     public int polarityType = 1; // 1 = positive (blue)
     public int scoreValue = 10;
 
-    protected override void Collect(PlayerController player) // POLYMORPHISM
+    protected override void Collect(PlayerController player) // Polymorphism
     {
         if (player.GetPolarity() == polarityType)
         {
