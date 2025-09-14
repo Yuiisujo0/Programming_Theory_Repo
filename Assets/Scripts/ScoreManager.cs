@@ -15,6 +15,8 @@ public class ScoreManager : MonoBehaviour
 
     public Text scoreText;
     public Text livesText;
+    public Text highScoreText;
+
     public GameObject gameOverPanel; 
 
     private bool isGameOver = false; // ENCAPSULATION: internal state hidden from other classes
@@ -30,6 +32,12 @@ public class ScoreManager : MonoBehaviour
     {
         UpdateUI();
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
+
+        if (highScoreText != null)
+        {
+            int savedHighScore = PlayerPrefs.GetInt("HighScore", 0);
+            highScoreText.text = "High Score: " + savedHighScore;
+        }
     }
 
     // ABSTRACTION: higher-level method to increase score without exposing UI details
