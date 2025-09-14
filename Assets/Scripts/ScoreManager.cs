@@ -46,6 +46,16 @@ public class ScoreManager : MonoBehaviour
         if (isGameOver) return;
         score += amount;
         UpdateUI();
+
+        int savedHighScore = PlayerPrefs.GetInt("HighScore", 0);
+        if (score >= savedHighScore)
+        {
+            PlayerPrefs.SetInt("HighScore", score);
+            PlayerPrefs.Save();
+
+            if (highScoreText != null)
+                highScoreText.text = "High Score: " + score;
+        }
     }
 
     // ABSTRACTION: higher-level method to decrease lives and handle game over
